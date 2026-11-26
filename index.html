@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orrery, a design and development studio (concept site)</title>
+<meta name="description" content="Concept site for Orrery, a fictional studio: brand identity, web design, development, 3D and motion, search and speed, and monthly care, shown in a 3D scene.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06071a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Orrery, a design and development studio (concept)">
+<meta property="og:description" content="A scroll-driven 3D studio site: services in orbit, a four-step process, three ways to work together. Fictional studio, concept only.">
+<meta property="og:image" content="https://abdellatif444.github.io/orrery-demo/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Glowing service cards orbiting a light core on a starry background, next to the Orrery headline.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306071a'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23e8e2ff'/%3E%3Cellipse cx='16' cy='16' rx='11' ry='5' fill='none' stroke='%23b69cff' stroke-width='2' transform='rotate(-20 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=optional" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Orrery, a design and development studio (concept site)","description":"Concept site for a fictional studio. Orrery is not a real company and has no real clients.","inLanguage":"en","isFamilyFriendly":true,
+"mainEntity":{"@type":"ItemList","name":"Services shown in the concept","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Brand identity"},
+{"@type":"ListItem","position":2,"name":"Web design"},
+{"@type":"ListItem","position":3,"name":"Development"},
+{"@type":"ListItem","position":4,"name":"3D and motion"},
+{"@type":"ListItem","position":5,"name":"Search and speed"},
+{"@type":"ListItem","position":6,"name":"Monthly care"}]}}
+</script>
+<style>
+:root{
+  --bg:#06071a; --ink:#f3f1fb; --muted:#bdb9d8; --line:rgba(255,255,255,.12);
+  --violet:#b69cff; --blue:#7fb4ff; --mint:#6fe3d0; --pink:#ff9fd0; --gold:#ffd27f; --green:#9fe6a0;
+  --panel:rgba(8,9,28,.0);
+  --font:"Sora",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:300;line-height:1.55;
+  background-image:radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(1px 1px at 70% 80%,rgba(255,255,255,.5) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 20%,rgba(255,255,255,.6) 50%,transparent 51%),radial-gradient(1px 1px at 40% 65%,rgba(255,255,255,.45) 50%,transparent 51%),radial-gradient(60% 50% at 75% 40%,rgba(120,90,255,.18),transparent 70%);
+  background-size:220px 220px,310px 310px,410px 410px,170px 170px,100% 100%;background-attachment:fixed}
+html.gl body{background-image:none}
+.shade{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,7,26,.78),rgba(6,7,26,.4) 42%,rgba(6,7,26,0) 60%)}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:16px;padding:14px clamp(16px,4vw,40px);
+  background:linear-gradient(rgba(6,7,26,.85),rgba(6,7,26,0))}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:14px;text-decoration:none}
+.logo svg{width:26px;height:26px}
+nav{margin-left:auto}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(10,11,34,.55)}
+nav a{display:block;padding:9px 14px;border-radius:999px;font-size:13px;text-decoration:none;color:var(--muted);min-height:36px}
+nav a[aria-current="true"]{background:rgba(255,255,255,.1);color:var(--ink)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#0b0c22;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.cta.ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.35)}
+main{position:relative;z-index:1}
+section{position:relative}
+.wrap{padding:0 clamp(16px,6vw,88px)}
+.panel{max-width:34rem}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 14px;font-weight:400}
+h1,h2,h3{font-weight:400;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(40px,6.4vw,84px);line-height:1.02}
+h2{font-size:clamp(32px,4.6vw,60px);line-height:1.05}
+h3{font-size:clamp(30px,4.2vw,56px);line-height:1.05}
+p{margin:16px 0 0;color:var(--muted);font-size:clamp(16px,1.25vw,18px)}
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-top:90px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{display:flex;gap:28px;margin-top:34px;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+.facts b{display:block;font-size:22px;color:var(--ink);font-weight:400}
+.intro{padding-top:10vh}
+.svc,.step{min-height:85vh;display:flex;align-items:center}
+.count{font-size:13px;color:var(--muted);letter-spacing:.08em;margin:0 0 12px}
+.count span{color:var(--gold)}
+.svc ul{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.svc li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted)}
+.work{min-height:100vh;display:flex;align-items:center;justify-content:flex-start}
+.work .panel{max-width:30rem}
+.work article{margin-top:26px;border:1px solid var(--line);border-radius:20px;padding:20px 22px;background:rgba(10,11,34,.6)}
+.work article h3{font-size:24px}
+.work article p{font-size:15px;margin-top:8px}
+.work article a{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--ink);font-weight:600;font-size:14px}
+.plans{min-height:110vh;padding:16vh 0 10vh}
+.plans h2{text-align:center}
+.plans>.wrap>p{text-align:center;margin-left:auto;margin-right:auto;max-width:36rem}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:46vh auto 0;max-width:1100px}
+.plan{border:1px solid var(--line);border-radius:22px;padding:22px;background:rgba(10,11,34,.7)}
+.plan.mid{border-color:rgba(182,156,255,.6);box-shadow:0 0 0 1px rgba(182,156,255,.25),0 20px 60px -20px rgba(150,120,255,.45)}
+.plan h3{font-size:26px}
+.plan .meta{font-size:13px;color:var(--gold);margin-top:6px}
+.plan ul{margin:14px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.plan li{margin:4px 0}
+.price{margin-top:14px;font-size:14px;color:var(--ink)}
+.contact{min-height:100vh;display:flex;align-items:center}
+.contact a.mail{display:inline-block;margin-top:22px;font-size:clamp(20px,2.4vw,30px);font-weight:400;text-decoration-thickness:1px;text-underline-offset:6px}
+footer{position:relative;z-index:1;padding:40px clamp(16px,6vw,88px) 90px;border-top:1px solid var(--line);background:linear-gradient(rgba(6,7,26,0),rgba(30,20,80,.55))}
+.word{font-size:clamp(64px,19vw,300px);font-weight:600;letter-spacing:-.04em;line-height:.85;margin:10px 0 24px;background:linear-gradient(180deg,#fff 30%,rgba(182,156,255,.35));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px;color:var(--muted)}
+.foot ul{display:flex;gap:16px;list-style:none;margin:0;padding:0}
+.foot a{display:inline-flex;min-height:44px;align-items:center}
+.tag{position:fixed;left:14px;bottom:14px;z-index:15;font-size:12px;color:var(--muted);background:rgba(6,7,26,.75);border:1px solid var(--line);border-radius:999px;padding:6px 12px;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){
+  .shade{display:none}
+  nav{display:none}
+  header .cta{margin-left:auto;min-height:44px;padding:0 16px}
+  .hero{align-items:flex-start;padding-top:46vh;padding-bottom:8vh}
+  h1{font-size:40px}
+  .facts{display:none}
+  .tag{bottom:auto;top:76px;left:16px}
+  .svc,.step,.work,.contact{align-items:flex-start;min-height:0;padding-top:48vh;padding-bottom:6vh}
+  .panel{background:rgba(6,7,26,.78);border:1px solid var(--line);border-radius:22px;padding:22px 20px;max-width:none}
+  .hero .panel{background:none;border:0;padding:0 2px}
+  .plan-grid{grid-template-columns:1fr;margin-top:40vh}
+  .facts{gap:20px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#services">Skip to the services</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+
+<header>
+  <a class="logo" href="#top" aria-label="Orrery, back to top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4" fill="#e8e2ff"/><ellipse cx="16" cy="16" rx="13" ry="6" fill="none" stroke="#b69cff" stroke-width="2" transform="rotate(-20 16 16)"/><circle cx="27" cy="11" r="2" fill="#ffd27f"/></svg>
+    Orrery
+  </a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#services" data-nav="services">Services</a></li>
+      <li><a href="#work" data-nav="work">Work</a></li>
+      <li><a href="#process" data-nav="process">Process</a></li>
+      <li><a href="#plans" data-nav="plans">Plans</a></li>
+      <li><a href="#contact" data-nav="contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a class="cta" href="#contact">Start a project</a>
+</header>
+
+<main id="top">
+  <section class="hero wrap" data-state="hero" aria-labelledby="h1">
+    <div class="panel">
+      <p class="eyebrow">Design and development studio · concept</p>
+      <h1 id="h1">Websites people stop to look at.</h1>
+      <p>Orrery plans, designs and builds sites with a scene of their own: a product you can turn, a building you can open, a story that moves as you scroll. Every word stays readable for search engines and screen readers.</p>
+      <div class="actions">
+        <a class="cta" href="#services">See what we do</a>
+        <a class="cta ghost" href="#plans">Ways to work together</a>
+      </div>
+      <ul class="facts">
+        <li><b>6</b>services</li>
+        <li><b>4</b>steps</li>
+        <li><b>3</b>plans</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="h-services">
+    <div class="wrap intro"><div class="panel">
+      <p class="eyebrow">What we do</p>
+      <h2 id="h-services">Six services, one team.</h2>
+      <p>Scroll and each one comes to the front of the orbit.</p>
+    </div></div>
+
+    <article class="svc wrap" data-state="svc-0" aria-labelledby="s1"><div class="panel">
+      <p class="count"><span>01</span> / 06</p>
+      <h3 id="s1">Brand identity</h3>
+      <p>A name that is easy to say, a mark that still reads at sixteen pixels, and a voice you can write in without us.</p>
+      <ul><li>Logo and mark</li><li>Colours and type</li><li>Short style guide</li></ul>
+    </div></article>
+
+    <article class="svc wrap" data-state="svc-1" aria-labelledby="s2"><div class="panel">
+      <p class="count"><span>02</span> / 06</p>
+      <h3 id="s2">Web design</h3>
+      <p>Pages built around what a visitor came to do: read, compare, call. We design the phone version first, then the large screen.</p>
+      <ul><li>Page structure</li><li>Phone and desktop layouts</li><li>Clickable prototype</li></ul>
+    </div></article>
+
+    <article class="svc wrap" data-state="svc-2" aria-labelledby="s3"><div class="panel">
+      <p class="count"><span>03</span> / 06</p>
+      <h3 id="s3">Development</h3>
+      <p>Hand-written HTML, CSS and JavaScript that loads quickly, works with a keyboard and stays easy to edit after launch.</p>
+      <ul><li>Static or CMS sites</li><li>Forms and booking links</li><li>Hosting setup</li></ul>
+    </div></article>
+
+    <article class="svc wrap" data-state="svc-3" aria-labelledby="s4"><div class="panel">
+      <p class="count"><span>04</span> / 06</p>
+      <h3 id="s4">3D and motion</h3>
+      <p>Real-time scenes in the browser, like the one behind this text, with a still fallback for slow phones and for people who prefer less motion.</p>
+      <ul><li>WebGL scenes</li><li>Scroll animation</li><li>Short product loops</li></ul>
+    </div></article>
+
+    <article class="svc wrap" data-state="svc-4" aria-labelledby="s5"><div class="panel">
+      <p class="count"><span>05</span> / 06</p>
+      <h3 id="s5">Search and speed</h3>
+      <p>Titles, descriptions, structured data and real text instead of text baked into images. Then we measure loading on a phone, not only on our desk.</p>
+      <ul><li>Technical SEO</li><li>Core Web Vitals</li><li>Accessibility checks</li></ul>
+    </div></article>
+
+    <article class="svc wrap" data-state="svc-5" aria-labelledby="s6"><div class="panel">
+      <p class="count"><span>06</span> / 06</p>
+      <h3 id="s6">Monthly care</h3>
+      <p>New photos, a changed price, a holiday notice. Send it in a message and it is online the same week.</p>
+      <ul><li>Content updates</li><li>Backups</li><li>Small fixes</li></ul>
+    </div></article>
+  </section>
+
+  <section id="work" class="work wrap" data-state="work" aria-labelledby="h-work">
+    <div class="panel">
+      <p class="eyebrow">Work</p>
+      <h2 id="h-work">One concept you can open.</h2>
+      <p>Orrery is a fictional studio, so it has no client list. The project below is a real, working demo made for a fictional building.</p>
+      <article aria-labelledby="w1">
+        <h3 id="w1">Rive Atlas</h3>
+        <p>Sales site for a fictional 45-apartment building: scroll from the sky to the roof, open a floor in a cutaway and pick an apartment to see its plan.</p>
+        <a href="https://abdellatif444.github.io/rive-atlas-demo/" rel="noopener">Open the demo<span class="sr"> Rive Atlas (opens the live concept site)</span>&nbsp;→</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="h-process">
+    <div class="wrap intro"><div class="panel">
+      <p class="eyebrow">Process</p>
+      <h2 id="h-process">Four steps, in order.</h2>
+      <p>One ring lights up for each step.</p>
+    </div></div>
+
+    <article class="step wrap" data-state="step-0" aria-labelledby="p1"><div class="panel">
+      <p class="count"><span>Week one</span></p>
+      <h3 id="p1">Listen</h3>
+      <p>A call to understand who your visitors are and the one thing the site has to make them do. You get a one-page summary to correct.</p>
+    </div></article>
+
+    <article class="step wrap" data-state="step-1" aria-labelledby="p2"><div class="panel">
+      <p class="count"><span>Week two</span></p>
+      <h3 id="p2">Shape</h3>
+      <p>Page plan and first screens, on a phone and on a laptop. Nothing is built before you say these are right.</p>
+    </div></article>
+
+    <article class="step wrap" data-state="step-2" aria-labelledby="p3"><div class="panel">
+      <p class="count"><span>Most of the time</span></p>
+      <h3 id="p3">Build</h3>
+      <p>Code, scene and text, shared at a private address you can open at any moment, so there is no big reveal at the end.</p>
+    </div></article>
+
+    <article class="step wrap" data-state="step-3" aria-labelledby="p4"><div class="panel">
+      <p class="count"><span>Launch day, then monthly</span></p>
+      <h3 id="p4">Ship and care</h3>
+      <p>Your domain, your accounts, a short guide to edit the basics yourself, and help each month if you want it.</p>
+    </div></article>
+  </section>
+
+  <section id="plans" class="plans" data-state="plans" aria-labelledby="h-plans">
+    <div class="wrap">
+      <p class="eyebrow" style="text-align:center">Plans</p>
+      <h2 id="h-plans">Three ways to work together.</h2>
+      <p>Each plan is fixed in scope before work starts. The price comes after a short call, in writing, with nothing to pay before you agree.</p>
+      <div class="plan-grid">
+        <article class="plan" aria-labelledby="pl1">
+          <h3 id="pl1">Launch</h3>
+          <p class="meta">One page · about two weeks</p>
+          <ul><li>One long page with your story and contact</li><li>Phone and desktop</li><li>Search basics</li></ul>
+          <p class="price">Quote after a call</p>
+        </article>
+        <article class="plan mid" aria-labelledby="pl2">
+          <h3 id="pl2">Studio</h3>
+          <p class="meta">Full site with a 3D scene · four to six weeks</p>
+          <ul><li>Up to six pages</li><li>A scene built for your product or place</li><li>Speed and accessibility report</li></ul>
+          <p class="price">Quote after a call</p>
+        </article>
+        <article class="plan" aria-labelledby="pl3">
+          <h3 id="pl3">Care</h3>
+          <p class="meta">Monthly · stop any time</p>
+          <ul><li>Updates sent by message</li><li>Backups and small fixes</li><li>One short report a month</li></ul>
+          <p class="price">Quote after a call</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact wrap" data-state="contact" aria-labelledby="h-contact">
+    <div class="panel">
+      <p class="eyebrow">Contact</p>
+      <h2 id="h-contact">Tell us what you need.</h2>
+      <p>Two lines are enough: what you sell, and what the site should make people do. This is a concept page, so the address below is an example and goes nowhere.</p>
+      <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="word" aria-hidden="true">Orrery</div>
+  <div class="foot">
+    <p style="margin:0">Concept site. Orrery is a fictional studio with no real clients.</p>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+  </div>
+</footer>
+<p class="tag">Concept site · fictional studio</p>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from "three";
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const phoneQ = matchMedia("(max-width: 900px)");
+const saveData = !!(navigator.connection && navigator.connection.saveData);
+const canvas = document.getElementById("scene");
+
+/* ---------- state from scroll (works even without WebGL: nav highlight) ---------- */
+const navLinks = [...document.querySelectorAll("[data-nav]")];
+let stateKey = "hero";
+const listeners = [];
+const markers = [...document.querySelectorAll("[data-state]")];
+const io = new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting) {
+    stateKey = e.target.dataset.state;
+    const sec = e.target.closest("section[id]") || e.target;
+    const id = sec.id || "";
+    navLinks.forEach(a => a.setAttribute("aria-current", a.dataset.nav === id ? "true" : "false"));
+    listeners.forEach(f => f(stateKey));
+  }
+}, { rootMargin: "-48% 0px -48% 0px" });
+markers.forEach(m => io.observe(m));
+
+function start() {
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: !phoneQ.matches, alpha: true, powerPreference: "high-performance" });
+  } catch (e) { return; }
+  if (!renderer.getContext()) return;
+  document.documentElement.classList.add("gl");
+  renderer.setClearColor(0x06071a, 1);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
+  camera.position.set(0, 0.4, 10);
+  const rig = new THREE.Group(); scene.add(rig);
+
+  /* ---------- helpers ---------- */
+  function glowTexture(inner, outer) {
+    const c = document.createElement("canvas"); c.width = c.height = 128;
+    const g = c.getContext("2d"), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    r.addColorStop(0, inner); r.addColorStop(0.35, outer); r.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+  function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+  function icon(g, kind, cx, cy, col) {
+    g.save(); g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 9; g.lineCap = "round"; g.lineJoin = "round";
+    g.shadowColor = col; g.shadowBlur = 18;
+    if (kind === "mark") { g.beginPath(); g.arc(cx, cy, 62, 0, Math.PI * 2); g.stroke();
+      g.beginPath(); g.moveTo(cx, cy - 30); g.lineTo(cx + 9, cy - 9); g.lineTo(cx + 30, cy); g.lineTo(cx + 9, cy + 9); g.lineTo(cx, cy + 30); g.lineTo(cx - 9, cy + 9); g.lineTo(cx - 30, cy); g.lineTo(cx - 9, cy - 9); g.closePath(); g.fill(); }
+    if (kind === "layout") { rr(g, cx - 80, cy - 58, 160, 116, 14); g.stroke(); g.beginPath(); g.moveTo(cx - 80, cy - 26); g.lineTo(cx + 80, cy - 26); g.stroke();
+      rr(g, cx - 60, cy - 8, 50, 46, 6); g.stroke(); g.beginPath(); g.moveTo(cx + 8, cy); g.lineTo(cx + 60, cy); g.moveTo(cx + 8, cy + 26); g.lineTo(cx + 44, cy + 26); g.stroke(); }
+    if (kind === "code") { g.beginPath(); g.moveTo(cx - 40, cy - 46); g.lineTo(cx - 84, cy); g.lineTo(cx - 40, cy + 46); g.moveTo(cx + 40, cy - 46); g.lineTo(cx + 84, cy); g.lineTo(cx + 40, cy + 46); g.moveTo(cx + 16, cy - 60); g.lineTo(cx - 16, cy + 60); g.stroke(); }
+    if (kind === "cube") { const s = 64; g.beginPath(); g.moveTo(cx, cy - s); g.lineTo(cx + s * .87, cy - s / 2); g.lineTo(cx + s * .87, cy + s / 2); g.lineTo(cx, cy + s); g.lineTo(cx - s * .87, cy + s / 2); g.lineTo(cx - s * .87, cy - s / 2); g.closePath();
+      g.moveTo(cx, cy); g.lineTo(cx, cy + s); g.moveTo(cx, cy); g.lineTo(cx + s * .87, cy - s / 2); g.moveTo(cx, cy); g.lineTo(cx - s * .87, cy - s / 2); g.stroke(); }
+    if (kind === "search") { g.beginPath(); g.arc(cx - 14, cy - 14, 46, 0, Math.PI * 2); g.stroke(); g.beginPath(); g.moveTo(cx + 20, cy + 20); g.lineTo(cx + 64, cy + 64); g.stroke();
+      g.lineWidth = 7; g.beginPath(); g.moveTo(cx - 36, cy - 4); g.lineTo(cx - 20, cy - 22); g.lineTo(cx - 6, cy - 10); g.lineTo(cx + 10, cy - 34); g.stroke(); }
+    if (kind === "loop") { g.beginPath(); g.arc(cx, cy, 56, -Math.PI * .35, Math.PI * 1.45); g.stroke();
+      const a = -Math.PI * .35, x = cx + 56 * Math.cos(a), y = cy + 56 * Math.sin(a); g.beginPath(); g.moveTo(x - 26, y - 6); g.lineTo(x + 2, y + 2); g.lineTo(x - 2, y + 30); g.stroke(); }
+    if (kind === "one") { rr(g, cx - 46, cy - 66, 92, 132, 14); g.stroke(); g.beginPath(); g.moveTo(cx - 24, cy - 30); g.lineTo(cx + 24, cy - 30); g.moveTo(cx - 24, cy); g.lineTo(cx + 24, cy); g.moveTo(cx - 24, cy + 30); g.lineTo(cx + 8, cy + 30); g.stroke(); }
+    if (kind === "stack") { rr(g, cx - 70, cy - 20, 110, 84, 12); g.stroke(); g.globalAlpha = .7; rr(g, cx - 50, cy - 44, 110, 84, 12); g.stroke(); g.globalAlpha = .45; rr(g, cx - 30, cy - 68, 110, 84, 12); g.stroke(); }
+    g.restore();
+  }
+  function cardTexture(d) {
+    const W = 512, H = 640, c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d");
+    const grd = g.createLinearGradient(0, 0, 0, H); grd.addColorStop(0, "#1a1f42"); grd.addColorStop(1, "#0a0d24");
+    rr(g, 34, 34, W - 68, H - 68, 78); g.fillStyle = grd; g.fill();
+    g.save(); g.shadowColor = d.c; g.shadowBlur = 34; g.lineWidth = 9; g.strokeStyle = d.c; rr(g, 34, 34, W - 68, H - 68, 78); g.stroke(); g.restore();
+    g.lineWidth = 2; g.strokeStyle = "rgba(255,255,255,.35)"; rr(g, 44, 44, W - 88, H - 88, 70); g.stroke();
+    g.fillStyle = "rgba(255,255,255,.55)"; g.font = "400 26px Sora, system-ui, sans-serif"; g.fillText(d.n, 84, 112);
+    icon(g, d.icon, W / 2, 268, d.c);
+    g.fillStyle = "#ffffff"; g.font = "600 42px Sora, system-ui, sans-serif"; g.textAlign = "center"; g.fillText(d.t, W / 2, 478);
+    g.fillStyle = "rgba(220,216,245,.75)"; g.font = "300 26px Sora, system-ui, sans-serif"; g.fillText(d.s, W / 2, 522);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  }
+  function makeCard(d, w = 1.0) {
+    const grp = new THREE.Group();
+    const mat = new THREE.MeshBasicMaterial({ map: cardTexture(d), transparent: true, depthWrite: false });
+    const plane = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 1.25), mat);
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture("rgba(255,255,255,.9)", d.c + "66"), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+    glow.scale.set(w * 2.6, w * 2.6, 1); glow.position.z = -0.08;
+    grp.add(glow, plane); grp.userData = { mat, glow, act: 0, d };
+    return grp;
+  }
+
+  /* ---------- stars ---------- */
+  const N = phoneQ.matches || saveData ? 900 : 2600;
+  const pos = new Float32Array(N * 3), size = new Float32Array(N), phase = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const r = 18 + Math.random() * 50, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+    pos[i * 3] = r * Math.sin(ph) * Math.cos(th); pos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th) * .7; pos[i * 3 + 2] = r * Math.cos(ph) - 10;
+    size[i] = Math.random() < .06 ? 2.6 : .6 + Math.random() * 1.3; phase[i] = Math.random() * 6.3;
+  }
+  const sg = new THREE.BufferGeometry();
+  sg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  sg.setAttribute("size", new THREE.BufferAttribute(size, 1));
+  sg.setAttribute("phase", new THREE.BufferAttribute(phase, 1));
+  const starMat = new THREE.ShaderMaterial({
+    uniforms: { t: { value: 0 }, pr: { value: 1 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `attribute float size; attribute float phase; uniform float t; uniform float pr; varying float a;
+      void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); gl_Position = projectionMatrix * mv;
+        gl_PointSize = size * pr * (60.0 / -mv.z) + 1.0; a = 0.55 + 0.45 * sin(t * (0.6 + fract(phase) * 1.4) + phase * 7.0); }`,
+    fragmentShader: `varying float a; void main(){ float d = length(gl_PointCoord - 0.5); float s = smoothstep(0.5, 0.0, d); gl_FragColor = vec4(vec3(0.92,0.9,1.0), s * a); }`
+  });
+  const stars = new THREE.Points(sg, starMat); scene.add(stars);
+
+  /* ---------- nebula wash ---------- */
+  const neb = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture("rgba(120,90,255,.35)", "rgba(80,60,200,.12)"), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+  neb.scale.set(26, 18, 1); neb.position.set(0, 0, -12); rig.add(neb);
+
+  /* ---------- core ---------- */
+  const coreMat = new THREE.ShaderMaterial({
+    uniforms: { k: { value: 1 } }, transparent: true,
+    vertexShader: `varying vec3 n; varying vec3 v; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); n = normalize(normalMatrix*normal); v = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
+    fragmentShader: `uniform float k; varying vec3 n; varying vec3 v; void main(){ float f = pow(1.0 - max(dot(n,v),0.0), 2.2);
+      vec3 c = mix(vec3(0.16,0.10,0.42), vec3(0.95,0.88,1.0), f) + vec3(0.35,0.28,0.8)*0.25; gl_FragColor = vec4(c * (0.55 + 0.6*k), 1.0); }`
+  });
+  const core = new THREE.Mesh(new THREE.SphereGeometry(0.62, 48, 32), coreMat); rig.add(core);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture("rgba(255,250,255,1)", "rgba(170,140,255,.55)"), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+  halo.scale.set(4, 4, 1); rig.add(halo);
+
+  /* ---------- rings (process) ---------- */
+  const ringCols = [0xffd27f, 0x6fe3d0, 0x7fb4ff, 0xb69cff];
+  const rings = ringCols.map((col, k) => {
+    const r = 1.35 + k * 0.5;
+    const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.014 + k * 0.002, 8, 160), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .07, blending: THREE.AdditiveBlending, depthWrite: false }));
+    m.rotation.x = Math.PI / 2 - 0.42; m.rotation.y = 0.12 * (k - 1.5);
+    const dot = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture("rgba(255,255,255,1)", "#" + col.toString(16).padStart(6, "0") + "aa"), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }));
+    dot.scale.set(.5, .5, 1); m.add(dot);
+    rig.add(m); return { m, dot, r, lit: 0, sp: .35 - k * .05, a: k * 1.7 };
+  });
+
+  /* ---------- cards ---------- */
+  const SV = [
+    { n: "01", t: "Brand identity", s: "Name, mark, voice", c: "#b69cff", icon: "mark" },
+    { n: "02", t: "Web design", s: "Pages people read", c: "#7fb4ff", icon: "layout" },
+    { n: "03", t: "Development", s: "Fast, clean code", c: "#6fe3d0", icon: "code" },
+    { n: "04", t: "3D and motion", s: "Scenes that move", c: "#ff9fd0", icon: "cube" },
+    { n: "05", t: "Search and speed", s: "Found, and quick", c: "#ffd27f", icon: "search" },
+    { n: "06", t: "Monthly care", s: "Updates by message", c: "#9fe6a0", icon: "loop" }];
+  const PL = [
+    { n: "A", t: "Launch", s: "One page", c: "#7fb4ff", icon: "one" },
+    { n: "B", t: "Studio", s: "Full site + 3D", c: "#b69cff", icon: "stack" },
+    { n: "C", t: "Care", s: "Monthly", c: "#9fe6a0", icon: "loop" }];
+  const cards = SV.map(d => { const g = makeCard(d); rig.add(g); return g; });
+  const plans = PL.map(d => { const g = makeCard(d, 1.1); g.visible = false; rig.add(g); return g; });
+  const STEP = Math.PI * 2 / SV.length;
+
+  /* ---------- work screen ---------- */
+  const wc = document.createElement("canvas"); wc.width = 1024; wc.height = 620;
+  const wtex = new THREE.CanvasTexture(wc); wtex.colorSpace = THREE.SRGBColorSpace; wtex.anisotropy = 4;
+  const img = new Image(); img.decoding = "async";
+  img.onload = () => {
+    const g = wc.getContext("2d");
+    g.save(); rr(g, 20, 20, 984, 580, 40); g.clip();
+    const s = Math.max(984 / img.width, 580 / img.height); g.drawImage(img, 512 - img.width * s / 2, 310 - img.height * s / 2, img.width * s, img.height * s);
+    const sh = g.createLinearGradient(0, 380, 0, 600); sh.addColorStop(0, "rgba(6,7,26,0)"); sh.addColorStop(1, "rgba(6,7,26,.85)"); g.fillStyle = sh; g.fillRect(0, 0, 1024, 620);
+    g.fillStyle = "#fff"; g.font = "600 46px Sora, system-ui, sans-serif"; g.fillText("Rive Atlas", 64, 548);
+    g.restore();
+    g.save(); g.shadowColor = "#ffd27f"; g.shadowBlur = 30; g.lineWidth = 8; g.strokeStyle = "#ffd27f"; rr(g, 20, 20, 984, 580, 40); g.stroke(); g.restore();
+    wtex.needsUpdate = true;
+    if (reduce) { dirty = 3; requestAnimationFrame(loop); }
+  };
+  const workMat = new THREE.MeshBasicMaterial({ map: wtex, transparent: true, opacity: 0, depthWrite: false });
+  const work = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 1.76), workMat); work.visible = false; rig.add(work);
+  let imgAsked = false;
+
+  /* ---------- beam ---------- */
+  const beamMat = new THREE.ShaderMaterial({
+    uniforms: { o: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    vertexShader: `varying vec2 vUv; varying float f; void main(){ vUv = uv; vec4 mv = modelViewMatrix*vec4(position,1.0); vec3 n = normalize(normalMatrix*normal); f = abs(dot(n, normalize(-mv.xyz))); gl_Position = projectionMatrix*mv; }`,
+    fragmentShader: `uniform float o; varying vec2 vUv; varying float f; void main(){ float a = (0.25 + 0.75*pow(vUv.y, 1.6)) * pow(f, 1.8) * o; gl_FragColor = vec4(vec3(0.82,0.78,1.0)*a, a); }`
+  });
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.85, 1, 40, 1, true), beamMat); beam.visible = false; rig.add(beam);
+  const beamSrc = new THREE.Vector3(-7, 5.5, -3), beamTo = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), tmpV = new THREE.Vector3();
+
+  /* ---------- constellation (contact) ---------- */
+  const cp = [[-4.6, 1.8], [-3.2, 2.6], [-1.6, 2.1], [-.4, 2.9], [1.2, 2.3], [2.6, 2.9], [3.9, 1.7], [-3.8, .2], [-2.2, .9], [.3, .6], [2.0, .9], [3.4, -.2]];
+  const cpos = new Float32Array(cp.length * 3); cp.forEach((p, i) => { cpos[i * 3] = p[0] * .7 + 1.1; cpos[i * 3 + 1] = p[1]; cpos[i * 3 + 2] = -1.5; });
+  const links = [0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 0, 7, 7, 8, 8, 2, 8, 9, 9, 4, 9, 10, 10, 6, 10, 11];
+  const lpos = new Float32Array(links.length * 3); links.forEach((k, i) => { lpos.set(cpos.subarray(k * 3, k * 3 + 3), i * 3); });
+  const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.BufferAttribute(lpos, 3));
+  const lineMat = new THREE.LineBasicMaterial({ color: 0xbfb4ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+  const constel = new THREE.LineSegments(lg, lineMat); rig.add(constel);
+  const cdots = cp.map(p => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture("rgba(255,255,255,1)", "rgba(190,180,255,.6)"), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 })); s.position.set(p[0] * .7 + 1.1, p[1], -1.5); s.scale.set(.32, .32, 1); rig.add(s); return s; });
+
+  /* ---------- targets ---------- */
+  const cur = { spin: Math.PI / 2, radius: 3, cardOp: 1, core: 1, beam: 0, rings: 0, plans: 0, work: 0, constel: 0, rigX: 0, rigY: 0, rigS: 1, tilt: .3 };
+  const tgt = { ...cur }; let active = -1, beamOn = "none";
+  function layout() {
+    const aspect = innerWidth / innerHeight, fov = aspect < .8 ? 52 : 40;
+    const halfH = Math.tan(fov * Math.PI / 360) * 10, halfW = halfH * aspect;
+    if (phoneQ.matches || aspect < 1.05) { tgt.rigX = 0; tgt.rigY = halfH * .36; tgt.rigS = Math.min(.78, halfW * .95 / 3.4); }
+    else { tgt.rigX = halfW * .46; tgt.rigY = 0; tgt.rigS = Math.min(1, halfW * .5 / 3.6); }
+  }
+  function apply(key) {
+    Object.assign(tgt, { radius: 3, cardOp: .95, core: 1, beam: 0, rings: 0, plans: 0, work: 0, constel: 0 });
+    active = -1; beamOn = "none"; layout();
+    if (key.startsWith("svc-")) { active = +key.slice(4); tgt.beam = 1; beamOn = "card";
+      const want = Math.PI / 2 - active * STEP; let d = want - tgt.spin; d = Math.atan2(Math.sin(d), Math.cos(d)); tgt.spin += d; }
+    else if (key === "work") { tgt.work = 1; tgt.cardOp = .18; tgt.radius = 3.9; tgt.beam = .75; beamOn = "work"; if (!imgAsked) { imgAsked = true; img.src = "media/rive_atlas.jpg"; } }
+    else if (key.startsWith("step-")) { tgt.rings = +key.slice(5) + 1; tgt.cardOp = .22; tgt.radius = 4.1; tgt.core = 1.35; }
+    else if (key === "plans") { tgt.plans = 1; tgt.cardOp = .1; tgt.radius = 4.4; tgt.beam = .6; beamOn = "plan"; if (!phoneQ.matches && innerWidth / innerHeight >= 1.05) { tgt.rigX = 0; tgt.rigY = .55; tgt.rigS = Math.min(1, tgt.rigS * 1.25); } }
+    else if (key === "contact") { tgt.constel = 1; tgt.cardOp = .12; tgt.radius = 4.6; tgt.core = .55; }
+    if (reduce) Object.assign(cur, tgt);
+  }
+  apply(stateKey); Object.assign(cur, tgt); listeners.push(apply);
+  phoneQ.addEventListener("change", () => apply(stateKey));
+
+  /* ---------- size ---------- */
+  function resize() {
+    const w = innerWidth, h = innerHeight;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, phoneQ.matches ? 1.5 : 1.75));
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    camera.fov = w / h < .8 ? 52 : 40; camera.updateProjectionMatrix();
+    starMat.uniforms.pr.value = renderer.getPixelRatio();
+  }
+  resize(); addEventListener("resize", () => { resize(); apply(stateKey); });
+  let px = 0, py = 0;
+  if (!reduce) addEventListener("pointermove", e => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; }, { passive: true });
+
+  /* ---------- loop ---------- */
+  const clock = new THREE.Clock(); let t = 0;
+  const CAP = new URLSearchParams(location.search).has("capture");
+  const loop = () => frame();
+  function frame(fixedDt) {
+    const dt = fixedDt !== undefined ? fixedDt : Math.min(clock.getDelta(), .05); if (!reduce) t += dt;
+    const k = reduce ? 1 : 1 - Math.exp(-dt * 3.2);
+    if (!reduce && active < 0 && tgt.plans < .5) tgt.spin += dt * .07;
+    for (const key in tgt) cur[key] += (tgt[key] - cur[key]) * k;
+    const boost = phoneQ.matches ? 1.35 : 1;
+
+    rig.position.set(cur.rigX, cur.rigY, 0); rig.scale.setScalar(cur.rigS);
+    camera.position.x += ((px * .5) - camera.position.x) * .05; camera.position.y += ((.4 - py * .3) - camera.position.y) * .05;
+    camera.lookAt(0, .2, 0);
+    stars.rotation.y = t * .006; starMat.uniforms.t.value = t;
+
+    coreMat.uniforms.k.value = cur.core; core.rotation.y = t * .2;
+    halo.material.opacity = .55 * cur.core; const hs = 3.6 + .35 * Math.sin(t * 1.3); halo.scale.set(hs * (.7 + .3 * cur.core), hs * (.7 + .3 * cur.core), 1);
+
+    cards.forEach((g, i) => {
+      const u = g.userData; u.act += ((i === active ? 1 : 0) - u.act) * k;
+      const a = cur.spin + i * STEP, R = cur.radius;
+      g.position.set(R * Math.cos(a), -R * Math.sin(a) * cur.tilt * .55 + Math.sin(t * .9 + i) * .06, R * Math.sin(a) * .8 + u.act * .9);
+      g.quaternion.copy(camera.quaternion); g.rotateY(-g.position.x * .09);
+      const sc = (.82 + .5 * u.act) * (1 + Math.sin(a) * .08) * boost; g.scale.setScalar(sc);
+      const front = .55 + .45 * (Math.sin(a) * .5 + .5);
+      u.mat.opacity = Math.min(1, cur.cardOp * front + u.act * .4); u.glow.material.opacity = (.12 + .75 * u.act) * cur.cardOp + .25 * u.act;
+      g.renderOrder = Math.round(10 + g.position.z * 10);
+    });
+    plans.forEach((g, j) => {
+      const u = g.userData; g.visible = cur.plans > .01; const mid = j === 1;
+      g.position.set((j - 1) * 1.85, (mid ? .35 : -.05) - (1 - cur.plans) * 2.2, 1.2 + (mid ? .3 : 0));
+      g.quaternion.copy(camera.quaternion); g.rotateY(-(j - 1) * .18);
+      g.scale.setScalar(mid ? 1.12 : .95);
+      u.mat.opacity = cur.plans; u.glow.material.opacity = cur.plans * (mid ? .9 : .35); g.renderOrder = 40;
+    });
+    work.visible = cur.work > .01; workMat.opacity = cur.work;
+    work.position.set(-.1, .15 - (1 - cur.work) * 1.6, 1.1); work.quaternion.copy(camera.quaternion); work.rotateY(-.16); work.renderOrder = 45;
+
+    rings.forEach((r, kk) => {
+      r.lit += ((kk < tgt.rings ? 1 : 0) - r.lit) * k;
+      r.m.material.opacity = .05 + .8 * r.lit; r.a += dt * r.sp * (.3 + r.lit);
+      r.dot.position.set(r.r * Math.cos(r.a), r.r * Math.sin(r.a), 0); r.dot.material.opacity = r.lit;
+    });
+    lineMat.opacity = .45 * cur.constel; cdots.forEach((s, i) => { s.material.opacity = cur.constel * (.7 + .3 * Math.sin(t * 2 + i)); });
+
+    beam.visible = cur.beam > .02;
+    if (beam.visible) {
+      if (beamOn === "card" && active >= 0) beamTo.copy(cards[active].position);
+      else if (beamOn === "work") beamTo.copy(work.position);
+      else if (beamOn === "plan") beamTo.copy(plans[1].position);
+      tmpV.subVectors(beamTo, beamSrc); const L = tmpV.length();
+      beam.position.copy(beamSrc).addScaledVector(tmpV, .5); beam.scale.set(1, L, 1);
+      beam.quaternion.setFromUnitVectors(up, tmpV.normalize().negate());
+      beamMat.uniforms.o.value = cur.beam * .8;
+    }
+    renderer.render(scene, camera);
+    if (CAP) return;
+    if (!reduce || dirty > 0) { dirty--; requestAnimationFrame(loop); }
+  }
+  let dirty = 3;
+  if (reduce) listeners.push(() => { if (dirty <= 0) { dirty = 3; requestAnimationFrame(loop); } else dirty = 3; });
+  if (reduce) addEventListener("resize", () => { dirty = 3; requestAnimationFrame(loop); });
+  if (CAP) window.orreryStep = d => frame(d); else requestAnimationFrame(loop);
+  window.orreryDebug = { state: () => ({ stateKey, active, cur: { ...cur } }), go: key => { const el = document.querySelector(`[data-state="${key}"]`); if (el) el.scrollIntoView({ block: "center" }); } };
+}
+(document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(start);
+</script>
+</body>
+</html>

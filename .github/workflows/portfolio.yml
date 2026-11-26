@@ -1,0 +1,42 @@
+# Vidéos et captures de cette démonstration pour le portfolio (26/11/2026).
+# Enregistrement image par image sur Actions, pas sur le PC. Lancement à la main seulement.
+name: Portfolio Orrery
+on: workflow_dispatch
+
+jobs:
+  enregistrement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Enregistrement du site en ligne
+        working-directory: tools
+        run: |
+          npm init -y > /dev/null
+          npm i --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+          node record.js https://abdellatif444.github.io/orrery-demo/ "$GITHUB_WORKSPACE/sortie"
+
+      - name: Montage en MP4 (H.264, 30 i/s, sans son)
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          cd sortie
+          for n in ordinateur telephone; do
+            ffmpeg -y -loglevel error -framerate 30 -i "img_$n/%05d.jpg" -vf "format=yuv420p,scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -crf 21 -preset slow -movflags +faststart -an "orrery_$n.mp4"
+            ffmpeg -i "orrery_$n.mp4" 2>&1 | grep Duration
+          done
+          rm -rf img_*
+          ls -la
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-orrery
+          path: sortie/
+          retention-days: 7
